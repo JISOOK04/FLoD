@@ -1,0 +1,25 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+dist-ssr/
+
+# Environment variables & secrets (Never commit real keys)
+.env
+.env.local
+.env.*.local
+supabase/.temp/
+supabase/.env
+
+# Local specification containing project keys
+FLoD_Development_Specification.md
+
+# Editor & OS files
+.vscode/*
+!.vscode/extensions.json
+.DS_Store
+Thumbs.db
+*.log
+*.local
+

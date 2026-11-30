@@ -1,0 +1,3 @@
+[functions.pixabay-search]
+verify_jwt = false
+

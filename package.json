@@ -1,0 +1,19 @@
+{
+  "name": "flod-web",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "FLoD (Flow + Design) — All-in-one Creative Design Workspace Prototype",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.49.1"
+  },
+  "devDependencies": {
+    "vite": "^6.2.0"
+  }
+}
+

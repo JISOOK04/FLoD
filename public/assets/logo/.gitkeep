@@ -1,0 +1,3 @@
+# Place your original FLoD logo asset(s) in this directory (e.g., flod-logo.svg or flod-logo.png)
+# Then set BRAND_LOGO_FILENAME in src/utils/constants.js to match the exact filename.
+
