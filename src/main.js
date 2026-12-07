@@ -17,6 +17,7 @@ import { renderLibraryPage } from './pages/library.js';
 import { renderProfilePage } from './pages/profile.js';
 import { renderAuthPage } from './pages/auth.js';
 import { renderFontPage } from './pages/font.js';
+import { renderAboutPage, unmountAboutPage } from './pages/about.js';
 
 const PAGE_TITLES = {
   '/': 'FLoD — Flow your ideas, FLoD.',
@@ -31,6 +32,7 @@ const PAGE_TITLES = {
   '/signup': '회원가입 — FLoD',
   '/reset-password': '비밀번호 재설정 — FLoD',
   '/font': 'FLoD Font (준비 중) — FLoD',
+  '/about': 'About FLoD — Flow your ideas, FLoD.',
 };
 
 const KNOWN_ROUTES = new Set(Object.keys(PAGE_TITLES));
@@ -76,6 +78,10 @@ function renderApp({ forceMainRender = true } = {}) {
   const routeKey = `${path}?${query.toString()}`;
   document.title = PAGE_TITLES[path] || 'FLoD — Flow your ideas, FLoD.';
 
+  if (!forceMainRender && path === '/about') {
+    return;
+  }
+
   if (!forceMainRender && appRoot.querySelector('#header-slot')) {
     const headerSlot = appRoot.querySelector('#header-slot');
     headerSlot.innerHTML = renderHeader(path);
@@ -84,6 +90,17 @@ function renderApp({ forceMainRender = true } = {}) {
   }
 
   closeModal();
+
+  if (path === '/about') {
+    renderAboutPage(appRoot);
+    if (lastRenderedRouteKey !== routeKey) {
+      window.scrollTo({ top: 0, behavior: 'auto' });
+      lastRenderedRouteKey = routeKey;
+    }
+    return;
+  }
+
+  unmountAboutPage();
 
   appRoot.innerHTML = `
     <div id="header-slot">${renderHeader(path)}</div>

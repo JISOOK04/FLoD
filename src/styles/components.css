@@ -8,6 +8,7 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
+  max-width: 100%;
   padding: 10px 18px;
   border-radius: var(--radius-sm);
   border: 1px solid transparent;
@@ -242,6 +243,7 @@
 .tab-bar {
   display: inline-flex;
   flex-wrap: wrap;
+  max-width: 100%;
   gap: 6px;
   padding: 5px;
   border-radius: var(--radius-md);
@@ -610,6 +612,17 @@
 }
 
 @media (max-width: 640px) {
+  .btn {
+    white-space: normal;
+    text-align: center;
+  }
+
+  .modal__header .btn,
+  .search-bar .btn {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
   .font-promo-banner {
     padding: 28px 22px;
   }

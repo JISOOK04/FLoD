@@ -1,7 +1,9 @@
+@import 'pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css';
+
 /* ==========================================================================
    FLoD Design System — Base Variables, Reset & Typography (Section 3)
    Brand Colors: Sky Blue #85B9FA, Mint #4FE2D7, Black #000000
-   Typography: Nunito + Korean Readability Fallback
+   Typography: Pretendard Variable (Dynamic Subset, 100~900) + System Fallback
    ========================================================================== */
 
 :root {
@@ -41,7 +43,7 @@
   --color-warning-bg: #FFFBEB;
 
   /* Typography */
-  --font-sans: 'Nunito', 'Pretendard Variable', 'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Roboto, 'Helvetica Neue', 'Segoe UI', 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', sans-serif;
   --font-mono: 'JetBrains Mono', 'Consolas', 'Courier New', monospace;
 
   /* Spacing & Sizing */
@@ -79,7 +81,10 @@ body {
   line-height: 1.6;
   color: var(--text-primary);
   background-color: var(--bg-cool);
+  word-break: keep-all;
+  overflow-wrap: break-word;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 img,
@@ -97,7 +102,8 @@ a {
 button,
 input,
 textarea,
-select {
+select,
+input::file-selector-button {
   font: inherit;
   color: inherit;
 }
